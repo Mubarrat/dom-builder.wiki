@@ -1,5 +1,3 @@
-# API Documentation
-
 ## `Html` Class:
 
 - **Purpose**: Helps build collections of HTML elements.
