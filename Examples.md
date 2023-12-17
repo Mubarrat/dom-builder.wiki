@@ -136,5 +136,5 @@ document.body.appendChild(divElement);
 
 - `class`: Adds a CSS class to the `<div>` element.
 - `style`: Applies inline CSS styles to the `<div>` element.
-- `on`: Attaches an event listener (in this case, a click event) to the `<div>` element.
+- `on`: Attaches an event listener (in this case, a click and mouseover event) to the `<div>` element.
 - `data`: Sets custom data attributes (`id` and `user`) to the `<div>` element.
