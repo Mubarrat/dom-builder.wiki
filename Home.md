@@ -28,7 +28,7 @@ https://cdn.jsdelivr.net/gh/Mubarrat/html-builder@main/dist/html.min.js
 
 ## Usage
 
-For comprehensive instructions and detailed usage scenarios, please navigate to our [Examples Page](link-to-examples) in the wiki.
+For comprehensive instructions and detailed usage scenarios, please navigate to our [Examples Page](Examples) in the wiki.
 
 Our examples cover a range of scenarios, including:
 
@@ -36,4 +36,4 @@ Our examples cover a range of scenarios, including:
 - **Advanced Implementations**: In-depth illustrations for advanced features.
 - **Use Case Demos**: Practical demonstrations for real-world applications.
 
-Visit our [Examples Page](link-to-examples) within the wiki for a deeper understanding of how to utilize our project effectively!
+Visit our [Examples Page](Examples) within the wiki for a deeper understanding of how to utilize our project effectively!
