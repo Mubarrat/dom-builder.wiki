@@ -37,3 +37,15 @@ Our examples cover a range of scenarios, including:
 - **Use Case Demos**: Practical demonstrations for real-world applications.
 
 Visit our [Examples Page](Examples) within the wiki for a deeper understanding of how to utilize our project effectively!
+
+## API Documentation
+
+For comprehensive details and in-depth API references, navigate to our [API Documentation Page](API-Documentation) in the wiki.
+
+Our API Documentation covers:
+
+- **Class and Method References**: Detailed explanations and usage examples for main classes and methods.
+- **Parameter Definitions**: Clear definitions and usage guidelines for various parameters.
+- **Code Samples**: Practical code snippets showcasing API usage in different contexts.
+
+Explore our [API Documentation Page](API-Documentation) within the wiki for a detailed understanding of our project's API structure and usage!
