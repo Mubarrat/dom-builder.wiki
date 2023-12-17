@@ -1,6 +1,6 @@
 Let's assume you have a simple HTML structure you want to create programmatically using the HTML builder library.
 
-## 1. Example
+# 1. Example
 This example demonstrates how to use the HTML builder library to create HTML elements (in this case, a `<div>` with `<h1>` and `<p>` children) and add them to the web page.
 ```javascript
 // Creating a div with some attributes and children
@@ -12,7 +12,7 @@ const myDivElement = $html.div({ class: "container", id: "myContainer" },
 // Appending the created div to the body of the document
 document.body.appendChild(myDivElement);
 ```
-### Explanation:
+## Explanation:
 1. Creating a Div Element:
    * `const myDivElement = $html.div(...)` creates a `<div>` element using the library.
    * Attributes like `class` and `id` are added to the `<div>`
@@ -25,7 +25,7 @@ document.body.appendChild(myDivElement);
    * `document.body.appendChild(myDivElement)` appends the constructed HTML structure to the body of the HTML document.
 
 ---
-## 2. Example
+# 2. Example
 This example showcases how the HTML builder library can create a set of specified HTML elements and append it to the webpage. This method can be beneficial for efficiency when adding multiple elements to the DOM at once, as it allows you to make a single append operation rather than appending each element individually.
 
 ```javascript
@@ -39,7 +39,7 @@ const elementSet = new Html(
 document.body.appendChild(elementSet);
 ```
 
-### Explanation
+## Explanation
 1. Creating a set of elements:
    * `const elementSet = new Html(...)` constructs a set of elements containing `<h1>` and a `<p>` element using the HTML builder library.
 2. Building the HTML Elements:
@@ -48,7 +48,7 @@ document.body.appendChild(elementSet);
    * `document.body.appendChild(elementSet)` adds the constructed document fragment (containing the elements) to the body of the HTML document.
 
 ---
-## 3. Example
+# 3. Example
 
 This example demonstrates how you can use the HTML builder library to create a `<div>` element with specific styles, an event listener, and custom data attributes. Adjust the attributes and their values according to your requirements.
 
@@ -132,7 +132,7 @@ const divElement = styledDiv.build();
 document.body.appendChild(divElement);
 ```
 
-### Explanation:
+## Explanation:
 
 - `class`: Adds a CSS class to the `<div>` element.
 - `style`: Applies inline CSS styles to the `<div>` element.
