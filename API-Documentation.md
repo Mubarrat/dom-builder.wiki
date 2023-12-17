@@ -1,8 +1,8 @@
-## `Html` Class:
+# `Html` Class:
 
 - **Purpose**: Helps build collections of HTML elements.
 
-### Methods:
+## Methods:
 
 1. **Constructor**
    - **Parameters**:
@@ -20,11 +20,11 @@
      ```
 
 ---
-## `HtmlAttributes` Class:
+# `HtmlAttributes` Class:
 
 - **Purpose**: Manages HTML element attributes.
 
-### Methods:
+## Methods:
 
 1. **Constructor**
    - **Parameters**:
@@ -44,11 +44,11 @@
      ```
 
 ---
-## `HtmlItem` Class:
+# `HtmlItem` Class:
 
 - **Purpose**: Represents an HTML element.
 
-### Methods:
+## Methods:
 
 1. **Constructor**
    - **Parameters**:
@@ -69,9 +69,9 @@
      ```
 
 ---
-## Factory Functions (Shortcut Methods):
+# Factory Functions (Shortcut Methods):
 
-### `$html.tagName(...)`
+## `$html.tagName(...)`
 
 - **Purpose**: Shortcut method for creating specific HTML elements.
 - Use `$html.tagName(...)` instead of `new HtmlItem(tagName, ...)`
@@ -91,7 +91,7 @@
 > [!NOTE]
 > `Without attribute` feature only works in factory functions (shortcut methods). It doesn't work in `HtmlItem` constructor.
   
-#### Usage:
+### Usage:
 
 ```javascript
 const paragraph = $html.p({}, 'This is a paragraph.');
@@ -103,7 +103,7 @@ const paragraph = $html.p('This is a paragraph.');
 const heading = $html.h1('This is a heading.');
 ```
 
-## Example Usage:
+# Example Usage:
 
 ```javascript
 // Create HTML elements using factory functions
