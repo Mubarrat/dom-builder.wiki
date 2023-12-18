@@ -139,4 +139,35 @@ window.onload = () => document.body.appendChild(divElement);
 - `on`: Attaches an event listener (in this case, a click and mouseover event) to the `<div>` element.
 - `data`: Sets custom data attributes (`id` and `user`) to the `<div>` element.
 
+---
+# 4. Example
+
+This example showcases a complex structure built using the HTML builder library. It creates a `<div>` element with nested child elements, including a header (`<h2>`), a paragraph (`<p>`), an unordered list (`<ul>`), and multiple list items (`<li>`).
+
+```javascript
+// Creating a complex structure with nested elements
+const complexElement = $html.div({ class: 'complex-container' },
+  $html.h2('Complex Element'),
+  $html.p('This is a complex element with nested structure.'),
+  $html.ul({ class: 'list' },
+    $html.li('Item 1'),
+    $html.li('Item 2'),
+    $html.li('Item 3')
+  )
+).build();
+
+// Appending the complex structure to the body when the window loads.
+window.onload = () => document.body.appendChild(complexElement);
+```
+
+## Explanation:
+
+- `class`: Adds a CSS class to the top-level `<div>` element.
+- `h2`: Creates a heading within the `<div>`.
+- `p`: Inserts a paragraph within the `<div>`.
+- `ul`: Creates an unordered list with a specified CSS class.
+- `li`: Adds list items within the unordered list.
+
+This demonstrates the creation of a more intricate HTML structure using nested elements.
+
 # Wants More code sample and examples.
