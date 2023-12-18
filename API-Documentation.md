@@ -81,6 +81,10 @@
   - `$html.codeBlockWindow(...)` &rarr; `<code-block-window>`
 - If you don't need any attributes, then use
   ```javascript
+  const paragraph = $html.p`This is a paragraph.`;
+  ```
+  or
+  ```javascript
   const paragraph = $html.p('This is a paragraph.');
   ```
   instead of
@@ -99,16 +103,16 @@ const heading = $html.h1({}, 'This is a heading.');
 ```
 Or, without `{}`
 ```javascript
-const paragraph = $html.p('This is a paragraph.');
-const heading = $html.h1('This is a heading.');
+const paragraph = $html.p`This is a paragraph.`;
+const heading = $html.h1`This is a heading.`;
 ```
 
 # Example Usage:
 
 ```javascript
 // Create HTML elements using factory functions
-const paragraph = $html.p('This is a paragraph.');
-const heading = $html.h1('This is a heading.');
+const paragraph = $html.p`This is a paragraph.`;
+const heading = $html.h1`This is a heading.`;
 
 // Build and append the elements
 document.body.appendChild(paragraph.build());
