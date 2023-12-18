@@ -9,8 +9,8 @@ const myDivElement = $html.div({ class: "container", id: "myContainer" },
   $html.p("This is a paragraph inside the div.")
 ).build();
 
-// Appending the created div to the body of the document
-document.body.appendChild(myDivElement);
+// Appending the created div to the body of the document when the window loads.
+window.onload = () => document.body.appendChild(myDivElement);
 ```
 ## Explanation:
 1. Creating a Div Element:
@@ -35,8 +35,8 @@ const elementSet = new Html(
   $html.p("This is a paragraph inside the div.")
 ).build();
 
-// Appending the set to the body of the document
-document.body.appendChild(elementSet);
+// Appending the set to the body of the document when the window loads.
+window.onload = () => document.body.appendChild(elementSet);
 ```
 
 ## Explanation
@@ -128,8 +128,8 @@ const styledDiv = $html.div(
 // Build the element
 const divElement = styledDiv.build();
 
-// Append the element to the body
-document.body.appendChild(divElement);
+// Append the element to the body when the window loads.
+window.onload = () => document.body.appendChild(divElement);
 ```
 
 ## Explanation:
