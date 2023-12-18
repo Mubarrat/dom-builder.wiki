@@ -10,18 +10,11 @@ Download our latest [release files](https://github.com/Mubarrat/html-builder/rel
 
 #### Contents
 Once downloaded, unzip the compressed folder and you’ll see something like this:
-<!--```
+```
 html-builder
 ├── html.js
 ├── html.js.map
 └── html.min.js
-```-->
-
-```mermaid
-graph LR
- html-builder --> html.js
- html-builder --> html.js.map
- html-builder --> html.min.js
 ```
 
 ### Link
