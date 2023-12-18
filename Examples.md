@@ -170,4 +170,50 @@ window.onload = () => document.body.appendChild(complexElement);
 
 This demonstrates the creation of a more intricate HTML structure using nested elements.
 
+---
+# 5. Example
+
+This example showcases the creation of a form using the HTML builder library. It illustrates how to generate a form element with various input fields and handling the form submission event.
+
+```javascript
+// Create a form with input fields and handle submission
+const form = $html.form(
+  {
+    id: 'myForm',
+    class: 'custom-form',
+    // Handling form submission
+    onsubmit(event) {
+      event.preventDefault();
+      // Handle form submission logic here
+    }
+  },
+  $html.label({ for: 'username' }, 'Username'),
+  $html.input({ type: 'text', id: 'username', name: 'username' }),
+  $html.br(), // Line break
+  $html.label({ for: 'email' }, 'Email'),
+  $html.input({ type: 'email', id: 'email', name: 'email' }),
+  $html.br(), // Line break
+  $html.label({ for: 'password' }, 'Password'),
+  $html.input({ type: 'password', id: 'password', name: 'password' }),
+  $html.br(), // Line break
+  $html.button({ type: 'submit' }, 'Submit')
+).build();
+
+// Append the form to the body when the window loads.
+window.onload = () => document.body.appendChild(form);
+```
+
+## Explanation:
+
+- `id`: Assigns an identifier to the form for targeting in CSS or JavaScript.
+- `class`: Adds a specific class to style the form using CSS.
+- `onsubmit`: Defines a submission event handler to prevent the default form submission behavior and implement custom logic.
+- Input Fields:
+  - Username: Accepts text input.
+  - Email: Accepts email input.
+  - Password: Accepts password input.
+- `button`: Generates a submit button to trigger the form submission.
+
+When the window loads, the created form is appended to the body of the HTML document, ready for user interaction.
+
 # Wants More code sample and examples.
