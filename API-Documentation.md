@@ -6,7 +6,7 @@
 
 1. **Constructor**
    - **Parameters**:
-     - `...elements` (...any): HTML elements or strings or anything else to include in the collection.
+     - `...elements` (...any): HTML elements, strings, or anything else to include in the collection.
    - **Example**:
      ```javascript
      const htmlCollection = new Html(element1, element2, element3);
@@ -89,7 +89,7 @@
   ```
 
 > [!NOTE]
-> `Without attribute` feature only works in factory functions (shortcut methods). It doesn't work in `HtmlItem` constructor.
+> The `Without attribute` feature only works in factory functions (shortcut methods). It doesn't work in the `HtmlItem` constructor.
   
 ### Usage:
 
