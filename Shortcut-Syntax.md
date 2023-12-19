@@ -874,3 +874,85 @@ new HtmlItem('datalist', {},
   new HtmlItem('option', { value: 'Option 3' })
 )
 ```
+
+## Example 37: Creating an Ordered List with Nested Lists
+
+### Shortcut Syntax:
+
+```javascript
+$html.ol(
+  $html.li`Item 1`,
+  $html.li(
+    $html.span`Item 2`,
+    $html.ul(
+      $html.li`Nested Item 1`,
+      $html.li`Nested Item 2`
+    )
+  ),
+  $html.li`Item 3`
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('ol', {},
+  new HtmlItem('li', {}, 'Item 1'),
+  new HtmlItem('li', {},
+    new HtmlItem('span', {}, 'Item 2'),
+    new HtmlItem('ul', {},
+      new HtmlItem('li', {}, 'Nested Item 1'),
+      new HtmlItem('li', {}, 'Nested Item 2')
+    )
+  ),
+  new HtmlItem('li', {}, 'Item 3')
+)
+```
+
+## Example 38: Creating a Preformatted Text Block
+
+### Shortcut Syntax:
+
+```javascript
+$html.pre`const x = 5;
+console.log(x);`
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('pre', {}, `const x = 5;
+console.log(x);`)
+```
+
+## Example 39: Creating a Time Element with Date and Time
+
+### Shortcut Syntax:
+
+```javascript
+$html.time({ datetime: '2023-12-31T12:00:00Z' }, 'December 31, 2023, 12:00 PM')
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('time', { datetime: '2023-12-31T12:00:00Z' }, 'December 31, 2023, 12:00 PM')
+```
+
+## Example 40: Creating a Footer with Copyright
+
+### Shortcut Syntax:
+
+```javascript
+$html.footer(
+  $html.p`© 2023 MyWebsite. All rights reserved.`
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('footer', {},
+  new HtmlItem('p', {}, '© 2023 MyWebsite. All rights reserved.')
+)
+```
