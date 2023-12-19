@@ -1037,16 +1037,14 @@ $html.script({ src: 'path/to/script.js' })
 new HtmlItem('script', { src: 'path/to/script.js' })
 ```
 
-## Example 45: Creating a Fieldset Element with Legends
+## Example 45: Creating a Fieldset Element
 
 ### Shortcut Syntax:
 
 ```javascript
 $html.fieldset(
   $html.legend`Legend 1`,
-  $html.p`Content for Legend 1`,
-  $html.legend`Legend 2`,
-  $html.p`Content for Legend 2`
+  $html.p`Content for Legend 1`
 )
 ```
 
@@ -1055,9 +1053,7 @@ $html.fieldset(
 ```javascript
 new HtmlItem('fieldset', {},
   new HtmlItem('legend', {}, 'Legend 1'),
-  new HtmlItem('p', {}, 'Content for Legend 1'),
-  new HtmlItem('legend', {}, 'Legend 2'),
-  new HtmlItem('p', {}, 'Content for Legend 2')
+  new HtmlItem('p', {}, 'Content for Legend 1')
 )
 ```
 
