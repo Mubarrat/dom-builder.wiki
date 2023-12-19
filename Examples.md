@@ -187,15 +187,19 @@ const form = $html.form(
       // Handle form submission logic here
     }
   },
-  $html.label({ for: 'username' }, 'Username'),
-  $html.input({ type: 'text', id: 'username', name: 'username' }),
-  $html.br(), // Line break
-  $html.label({ for: 'email' }, 'Email'),
-  $html.input({ type: 'email', id: 'email', name: 'email' }),
-  $html.br(), // Line break
-  $html.label({ for: 'password' }, 'Password'),
-  $html.input({ type: 'password', id: 'password', name: 'password' }),
-  $html.br(), // Line break
+  /*
+  Use an array here for flat mapping
+  (flatmap(...) if you're returning
+  an array or use map(...)) rather
+  than writing as individual. Or you
+  can also use map(...) everywhere.
+  It doesn't matter but it recommended.
+  */
+  ...['Username', 'Email', 'Password'].flatMap(x => [
+    $html.label({ for: x.toLowerCase() }, x),
+    $html.input({ type: x === 'Username' ? 'text' : x.toLowerCase(), id: x.toLowerCase(), name: x.toLowerCase() }),
+    $html.br()
+  ]),
   $html.button({ type: 'submit' }, 'Submit')
 ).build();
 
