@@ -30,7 +30,7 @@ This example showcases how the HTML builder library can create a set of specifie
 
 ```javascript
 // Creating a set of HTML elements
-const elementSet = new Html(
+const elementSet = $html(
   $html.h1("Hello, World!"),
   $html.p("This is a paragraph inside the div.")
 ).build();
@@ -41,7 +41,7 @@ window.onload = () => document.body.appendChild(elementSet);
 
 ## Explanation
 1. Creating a set of elements:
-   * `const elementSet = new Html(...)` constructs a set of elements containing `<h1>` and a `<p>` element using the HTML builder library.
+   * `const elementSet = $html(...)` constructs a set of elements containing `<h1>` and a `<p>` element using the HTML builder library.
 2. Building the HTML Elements:
    * `.build()` method is called to construct the set of elements.
 3. Appending to the Document:
