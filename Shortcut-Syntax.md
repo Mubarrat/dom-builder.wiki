@@ -1008,8 +1008,7 @@ new HtmlItem('main', {},
 ### Shortcut Syntax:
 
 ```javascript
-$html.dialog(
-  { open: true },
+$html.dialog({ open: true },
   $html.h2`Dialog Title`,
   $html.p`This is a custom dialog box.`
 )
