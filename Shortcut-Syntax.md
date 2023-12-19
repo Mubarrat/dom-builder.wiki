@@ -1486,3 +1486,261 @@ new HtmlItem('form', { class: 'poll-form' },
   new HtmlItem('button', { type: 'submit' }, 'Vote')
 )
 ```
+
+## Example 68: Creating a Data Grid
+
+### Shortcut Syntax:
+
+```javascript
+$html.table(
+  $html.thead(
+    $html.tr(
+      $html.th`Name`,
+      $html.th`Age`,
+      $html.th`Country`
+    )
+  ),
+  $html.tbody(
+    $html.tr(
+      $html.td`John Doe`,
+      $html.td`30`,
+      $html.td`USA`
+    ),
+    $html.tr(
+      $html.td`Alice Smith`,
+      $html.td`25`,
+      $html.td`Canada`
+    )
+  )
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('table', {},
+  new HtmlItem('thead', {},
+    new HtmlItem('tr', {},
+      new HtmlItem('th', {}, 'Name'),
+      new HtmlItem('th', {}, 'Age'),
+      new HtmlItem('th', {}, 'Country')
+    )
+  ),
+  new HtmlItem('tbody', {},
+    new HtmlItem('tr', {},
+      new HtmlItem('td', {}, 'John Doe'),
+      new HtmlItem('td', {}, '30'),
+      new HtmlItem('td', {}, 'USA')
+    ),
+    new HtmlItem('tr', {},
+      new HtmlItem('td', {}, 'Alice Smith'),
+      new HtmlItem('td', {}, '25'),
+      new HtmlItem('td', {}, 'Canada')
+    )
+  )
+)
+```
+
+## Example 69: Creating a Chessboard
+
+### Shortcut Syntax:
+
+```javascript
+$html.table(
+  ...Array.from({ length: 8 }, (_, i) =>
+    $html.tr(
+      ...Array.from({ length: 8 }, (_, j) =>
+        $html.td({ class: (i + j) % 2 === 0 ? 'white' : 'black' })
+      )
+    )
+  )
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('table', {},
+  ...Array.from({ length: 8 }, (_, i) =>
+    new HtmlItem('tr', {},
+      ...Array.from({ length: 8 }, (_, j) =>
+        new HtmlItem('td', { class: (i + j) % 2 === 0 ? 'white' : 'black' })
+      )
+    )
+  )
+)
+```
+
+## Example 70: Creating a Molecular Structure
+
+### Shortcut Syntax:
+
+```javascript
+$html.div(
+  $html.span({ class: 'atom', id: 'hydrogen' }, 'H'),
+  $html.span({ class: 'atom', id: 'oxygen' }, 'O'),
+  $html.span({ class: 'atom', id: 'hydrogen' }, 'H')
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', {},
+  new HtmlItem('span', { class: 'atom', id: 'hydrogen' }, 'H'),
+  new HtmlItem('span', { class: 'atom', id: 'oxygen' }, 'O'),
+  new HtmlItem('span', { class: 'atom', id: 'hydrogen' }, 'H')
+)
+```
+
+## Example 71: Creating a Constellation Map
+
+### Shortcut Syntax:
+
+```javascript
+$html.svg({ width: '300', height: '300' },
+  $html.circle({ cx: '150', cy: '150', r: '100', fill: 'black' }),
+  $html.circle({ cx: '100', cy: '100', r: '5', fill: 'white' }),
+  $html.circle({ cx: '200', cy: '200', r: '5', fill: 'white' })
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('svg', { width: '300', height: '300' },
+  new HtmlItem('circle', { cx: '150', cy: '150', r: '100', fill: 'black' }),
+  new HtmlItem('circle', { cx: '100', cy: '100', r: '5', fill: 'white' }),
+  new HtmlItem('circle', { cx: '200', cy: '200', r: '5', fill: 'white' })
+)
+```
+
+## Example 72: Creating a Weather Widget
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'weather-widget' },
+  $html.span({ class: 'icon', 'data-icon': 'sun' }),
+  $html.span({ class: 'temperature' }, '25°C'),
+  $html.span({ class: 'description' }, 'Sunny')
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'weather-widget' },
+  new HtmlItem('span', { class: 'icon', 'data-icon': 'sun' }),
+  new HtmlItem('span', { class: 'temperature' }, '25°C'),
+  new
+
+ HtmlItem('span', { class: 'description' }, 'Sunny')
+)
+```
+
+## Example 73: Creating a Musical Staff
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'music-staff' },
+  ...Array.from({ length: 5 }, () =>
+    $html.div({ class: 'music-note' })
+  )
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'music-staff' },
+  ...Array.from({ length: 5 }, () =>
+    new HtmlItem('div', { class: 'music-note' })
+  )
+)
+```
+
+## Example 74: Generating a Color Palette
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'color-palette' },
+  ...['#FF5733', '#33FF57', '#5733FF', '#FFFF33'].map(color =>
+    $html.div({ class: 'color-sample', style: `background-color: ${color}` })
+  )
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'color-palette' },
+  ...['#FF5733', '#33FF57', '#5733FF', '#FFFF33'].map(color =>
+    new HtmlItem('div', { class: 'color-sample', style: `background-color: ${color}` })
+  )
+)
+```
+
+## Example 75: Building a Progress Bar
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'progress-bar' },
+  $html.div({ class: 'progress-fill', style: 'width: 70%' })
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'progress-bar' },
+  new HtmlItem('div', { class: 'progress-fill', style: 'width: 70%' })
+)
+```
+
+## Example 76: Constructing a Pixel Art Canvas
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'pixel-canvas' },
+  ...Array.from({ length: 100 }, () =>
+    $html.div({ class: 'pixel' })
+  )
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'pixel-canvas' },
+  ...Array.from({ length: 100 }, () =>
+    new HtmlItem('div', { class: 'pixel' })
+  )
+)
+```
+
+## Example 78: Creating a Starry Night Sky
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'starry-sky' },
+  ...Array.from({ length: 50 }, () =>
+    $html.span({ class: 'star' })
+  )
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'starry-sky' },
+  ...Array.from({ length: 50 }, () =>
+    new HtmlItem('span', { class: 'star' })
+  )
+)
+```
