@@ -75,9 +75,8 @@ const styledDiv = $html.div(
       click: () => {
         alert('Clicked!');
       }
-      You can also use array of functions or nested
-      array and functions. It doesn't matter. It
-      recursively appended when run. Like:-
+      You can also use array of functions or nested array and functions.
+      It doesn't matter. It recursively appended when run. Like:-
       click: [
         () => { alert('Clicked 1!') },
         () => { alert('Clicked 2!') },
@@ -100,8 +99,7 @@ const styledDiv = $html.div(
       */
     },
     /*
-    You can also individually add outside of on.
-    Example:
+    You can also individually add outside of on. Example:
     onclick() { ... },
     onmouseover() { ... }
     */
@@ -113,8 +111,7 @@ const styledDiv = $html.div(
       }
     }
     /*
-    You can also individually add data.
-    Example:
+    You can also individually add data. Example:
     "data-id": 123,
     "data-user": {
       name: 'John Doe',
@@ -188,16 +185,17 @@ const form = $html.form(
     }
   },
   /*
-  Use an array here for flat mapping
-  (flatmap(...) if you're returning
-  an array or use map(...)) rather
-  than writing as an individual). Or you
-  can also use map(...) everywhere.
-  It doesn't matter but it's recommended.
+  Use an array here for flat mapping (flatmap(...) if you're returning an
+  array or use map(...)) rather than writing as an individual). Or you can
+  also use map(...) everywhere. It doesn't matter but it's recommended.
   */
   ...['Username', 'Email', 'Password'].flatMap(x => [
     $html.label({ for: x.toLowerCase() }, x),
-    $html.input({ type: x === 'Username' ? 'text' : x.toLowerCase(), id: x.toLowerCase(), name: x.toLowerCase() }),
+    $html.input({
+      type: x === 'Username' ? 'text' : x.toLowerCase(),
+      id: x.toLowerCase(),
+      name: x.toLowerCase()
+    }),
     $html.br()
   ]),
   $html.button({ type: 'submit' }, 'Submit')
