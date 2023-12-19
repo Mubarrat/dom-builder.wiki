@@ -191,9 +191,9 @@ const form = $html.form(
   Use an array here for flat mapping
   (flatmap(...) if you're returning
   an array or use map(...)) rather
-  than writing as individual. Or you
+  than writing as an individual). Or you
   can also use map(...) everywhere.
-  It doesn't matter but it recommended.
+  It doesn't matter but it's recommended.
   */
   ...['Username', 'Email', 'Password'].flatMap(x => [
     $html.label({ for: x.toLowerCase() }, x),
