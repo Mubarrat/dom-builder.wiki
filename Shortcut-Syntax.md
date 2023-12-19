@@ -134,8 +134,7 @@ new HtmlItem('section', {},
 ### Original Syntax:
 
 ```javascript
-$html.form(
-  { id: 'myForm', class: 'custom-form' },
+$html.form({ id: 'myForm', class: 'custom-form' },
   $html.label`Username`,
   $html.input({ type: 'text', id: 'username', name: 'username' }),
   $html.br(),
@@ -152,8 +151,7 @@ $html.form(
 ### Transformed Syntax:
 
 ```javascript
-new HtmlItem('form',
-  { id: 'myForm', class: 'custom-form' },
+new HtmlItem('form', { id: 'myForm', class: 'custom-form' },
   new HtmlItem('label', {}, 'Username'),
   new HtmlItem('input', { type: 'text', id: 'username', name: 'username' }),
   new HtmlItem('br', {}),
