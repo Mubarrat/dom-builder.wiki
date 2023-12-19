@@ -418,3 +418,145 @@ new HtmlItem('dl', {},
   new HtmlItem('dd', {}, 'Description 2')
 )
 ```
+
+## Example 17: Creating an Abbreviation List
+
+### Original Syntax:
+
+```javascript
+$html.abbr({ title: 'Hypertext Markup Language' }, 'HTML'),
+$html.abbr({ title: 'Cascading Style Sheet' }, 'CSS'),
+$html.abbr({ title: 'JavaScript' }, 'JS'),
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('abbr', { title: 'Hypertext Markup Language' }, 'HTML'),
+new HtmlItem('abbr', { title: 'Cascading Style Sheet' }, 'CSS'),
+new HtmlItem('abbr', { title: 'JavaScript' }, 'JS'),
+```
+
+## Example 18: Creating a Code Block
+
+### Original Syntax:
+
+```javascript
+$html.pre(
+  $html.code(`console.log('Hello, world!');`)
+)
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('pre', {},
+  new HtmlItem('code', {}, `console.log('Hello, world!');`)
+)
+```
+
+## Example 19: Creating a Set of Tables
+
+### Original Syntax:
+
+```javascript
+$html.table(
+  $html.thead(
+    $html.tr(
+      $html.th`Name`,
+      $html.th`Age`
+    )
+  ),
+  $html.tbody(
+    $html.tr(
+      $html.td`John`,
+      $html.td`25`
+    ),
+    $html.tr(
+      $html.td`Alice`,
+      $html.td`30`
+    )
+  )
+)
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('table', {},
+  new HtmlItem('thead', {},
+    new HtmlItem('tr', {},
+      new HtmlItem('th', {}, 'Name'),
+      new HtmlItem('th', {}, 'Age')
+    )
+  ),
+  new HtmlItem('tbody', {},
+    new HtmlItem('tr', {},
+      new HtmlItem('td', {}, 'John'),
+      new HtmlItem('td', {}, '25')
+    ),
+    new HtmlItem('tr', {},
+      new HtmlItem('td', {}, 'Alice'),
+      new HtmlItem('td', {}, '30')
+    )
+  )
+)
+```
+
+## Example 20: Creating a Set of Definition Terms
+
+### Original Syntax:
+
+```javascript
+$html.dl(
+  $html.dt`HTML`,
+  $html.dd`Hypertext Markup Language`,
+  $html.dt`CSS`,
+  $html.dd`Cascading Style Sheets`
+)
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('dl', {},
+  new HtmlItem('dt', {}, 'HTML'),
+  new HtmlItem('dd', {}, 'Hypertext Markup Language'),
+  new HtmlItem('dt', {}, 'CSS'),
+  new HtmlItem('dd', {}, 'Cascading Style Sheets')
+)
+```
+
+## Example 21: Creating an Audio Element
+
+### Original Syntax:
+
+```javascript
+$html.audio({ src: 'path/to/audio.mp3', controls: true })
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('audio', { src: 'path/to/audio.mp3', controls: true })
+```
+
+## Example 22: Creating an Address Block
+
+### Original Syntax:
+
+```javascript
+$html.address(
+  $html.p`123 Example Street`,
+  $html.p`City, Country`
+)
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('address', {},
+  new HtmlItem('p', {}, '123 Example Street'),
+  new HtmlItem('p', {}, 'City, Country')
+)
+```
