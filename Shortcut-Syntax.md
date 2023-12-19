@@ -1723,7 +1723,7 @@ new HtmlItem('div', { class: 'pixel-canvas' },
 )
 ```
 
-## Example 78: Creating a Starry Night Sky
+## Example 77: Creating a Starry Night Sky
 
 ### Shortcut Syntax:
 
