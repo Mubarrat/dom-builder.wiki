@@ -1036,3 +1036,81 @@ $html.script({ src: 'path/to/script.js' })
 ```javascript
 new HtmlItem('script', { src: 'path/to/script.js' })
 ```
+
+## Example 45: Creating a Fieldset Element with Legends
+
+### Shortcut Syntax:
+
+```javascript
+$html.fieldset(
+  $html.legend`Legend 1`,
+  $html.p`Content for Legend 1`,
+  $html.legend`Legend 2`,
+  $html.p`Content for Legend 2`
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('fieldset', {},
+  new HtmlItem('legend', {}, 'Legend 1'),
+  new HtmlItem('p', {}, 'Content for Legend 1'),
+  new HtmlItem('legend', {}, 'Legend 2'),
+  new HtmlItem('p', {}, 'Content for Legend 2')
+)
+```
+
+## Example 46: Creating a Canvas Element
+
+### Shortcut Syntax:
+
+```javascript
+$html.canvas({ id: 'myCanvas', width: '200', height: '100' })
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('canvas', { id: 'myCanvas', width: '200', height: '100' })
+```
+
+## Example 47: Creating a Footer with Navigation Links
+
+### Shortcut Syntax:
+
+```javascript
+$html.footer(
+  $html.nav(
+    $html.a({ href: '#home' }, 'Home'),
+    $html.a({ href: '#about' }, 'About'),
+    $html.a({ href: '#contact' }, 'Contact')
+  )
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('footer', {},
+  new HtmlItem('nav', {},
+    new HtmlItem('a', { href: '#home' }, 'Home'),
+    new HtmlItem('a', { href: '#about' }, 'About'),
+    new HtmlItem('a', { href: '#contact' }, 'Contact')
+  )
+)
+```
+
+## Example 48: Creating a Meter Element
+
+### Shortcut Syntax:
+
+```javascript
+$html.meter({ value: '30', min: '0', max: '100' })
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('meter', { value: '30', min: '0', max: '100' })
+```
