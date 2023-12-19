@@ -54,3 +54,5 @@ Our API Documentation covers:
 - **Code Samples**: Practical code snippets showcasing API usage in different contexts.
 
 Explore our [API Documentation Page](API-Documentation) within the wiki for a detailed understanding of our project's API structure and usage!
+
+## To learn more about shortcut syntax, visit the [Shortcut Syntax Page](Shortcut-Syntax).
