@@ -123,4 +123,4 @@ document.body.appendChild(heading.build());
 
 - **Purpose**: Shortcut method for creating a set of HTML elements.
 
-## To learn more about shortcut syntax, visit the [Shortcut Syntax Page](link-to-your-shortcut-syntax-page).
+## To learn more about shortcut syntax, visit the [Shortcut Syntax Page](Shortcut-Syntax).
