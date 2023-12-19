@@ -1744,3 +1744,193 @@ new HtmlItem('div', { class: 'starry-sky' },
   )
 )
 ```
+
+## Example 78: Designing a To-Do List
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'todo-list' },
+  $html.h3('Today\'s Tasks'),
+  $html.ul(
+    $html.li({ class: 'task' }, 'Complete project proposal'),
+    $html.li({ class: 'task' }, 'Buy groceries'),
+    $html.li({ class: 'task' }, 'Call the client')
+  ),
+  $html.input({ type: 'text', placeholder: 'Add a task' }),
+  $html.button('Add')
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'todo-list' },
+  new HtmlItem('h3', {}, 'Today\'s Tasks'),
+  new HtmlItem('ul', {},
+    new HtmlItem('li', { class: 'task' }, 'Complete project proposal'),
+    new HtmlItem('li', { class: 'task' }, 'Buy groceries'),
+    new HtmlItem('li', { class: 'task' }, 'Call the client')
+  ),
+  new HtmlItem('input', { type: 'text', placeholder: 'Add a task' }),
+  new HtmlItem('button', {}, 'Add')
+)
+```
+
+## Example 79: Building a Simple Calculator
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'calculator' },
+  $html.input({ type: 'text', class: 'display', value: '0' }),
+  $html.div(
+    $html.button('7'),
+    $html.button('8'),
+    $html.button('9'),
+    $html.button('+')
+  ),
+  // ... rest of the calculator buttons
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'calculator' },
+  new HtmlItem('input', { type: 'text', class: 'display', value: '0' }),
+  new HtmlItem('div', {},
+    new HtmlItem('button', {}, '7'),
+    new HtmlItem('button', {}, '8'),
+    new HtmlItem('button', {}, '9'),
+    new HtmlItem('button', {}, '+')
+  ),
+  // ... rest of the calculator buttons
+)
+```
+
+## Example 80: Constructing a Simple Chat Interface
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'chat-container' },
+  $html.div({ class: 'chat-messages' }),
+  $html.input({ type: 'text', class: 'message-input', placeholder: 'Type your message...' }),
+  $html.button('Send')
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'chat-container' },
+  new HtmlItem('div', { class: 'chat-messages' }),
+  new HtmlItem('input', { type: 'text', class: 'message-input', placeholder: 'Type your message...' }),
+  new HtmlItem('button', {}, 'Send')
+)
+```
+
+## Example 81: Generating a Digital Clock
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'clock' },
+  $html.span({ class: 'hour' }),
+  $html.span({ class: 'minute' }),
+  $html.span({ class: 'second' })
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'clock' },
+  new HtmlItem('span', { class: 'hour' }),
+  new HtmlItem('span', { class: 'minute' }),
+  new HtmlItem('span', { class: 'second' })
+)
+```
+
+## Example 82: Building a Modal Popup
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'modal' },
+  $html.div({ class: 'modal-content' },
+    $html.span({ class: 'close' }, '×'),
+    $html.p('This is a modal popup!')
+  )
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'modal' },
+  new HtmlItem('div', { class: 'modal-content' },
+    new HtmlItem('span', { class: 'close' }, '×'),
+    new HtmlItem('p', {}, 'This is a modal popup!')
+  )
+)
+```
+
+## Example 83: Designing a Progress Bar
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'progress-bar' },
+  $html.div({ class: 'progress' })
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'progress-bar' },
+  new HtmlItem('div', { class: 'progress' })
+)
+```
+
+## Example 84: Constructing a Video Player
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'video-player' },
+  $html.video({ src: 'video.mp4', controls: true })
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'video-player' },
+  new HtmlItem('video', { src: 'video.mp4', controls: true })
+)
+```
+
+## Example 85: Formulating a Carousel
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'carousel' },
+  ...Array.from({ length: 5 }, (_, i) =>
+    $html.img({ src: `image_${i}.jpg`, alt: `Image ${i}` })
+  )
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'carousel' },
+  ...Array.from({ length: 5 }, (_, i) =>
+    new HtmlItem('img', { src: `image_${i}.jpg`, alt: `Image ${i}` })
+  )
+)
+```
