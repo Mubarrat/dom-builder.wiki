@@ -692,3 +692,97 @@ new HtmlItem('math', {},
   )
 )
 ```
+
+## Example 29: Creating a Blockquote Element with a Citation
+
+### Original Syntax:
+
+```javascript
+$html.blockquote(
+  $html.p`This is a quoted text.`,
+  $html.footer`- Author`
+)
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('blockquote', {},
+  new HtmlItem('p', {}, 'This is a quoted text.'),
+  new HtmlItem('footer', {}, '- Author')
+)
+```
+
+## Example 30: Creating a Video Element
+
+### Original Syntax:
+
+```javascript
+$html.video({ src: 'path/to/video.mp4', controls: true })
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('video', { src: 'path/to/video.mp4', controls: true })
+```
+
+## Example 31: Creating a Details Element with Summary
+
+### Original Syntax:
+
+```javascript
+$html.details(
+  $html.summary`Click to expand`,
+  $html.p`Hidden content here.`
+)
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('details', {},
+  new HtmlItem('summary', {}, 'Click to expand'),
+  new HtmlItem('p', {}, 'Hidden content here.')
+)
+```
+
+## Example 32: Creating a Table Element with Rows and Cells
+
+### Original Syntax:
+
+```javascript
+$html.table(
+  $html.tr(
+    $html.th`Name`,
+    $html.th`Age`
+  ),
+  $html.tr(
+    $html.td`John`,
+    $html.td`30`
+  ),
+  $html.tr(
+    $html.td`Alice`,
+    $html.td`25`
+  )
+)
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('table', {},
+  new HtmlItem('tr', {},
+    new HtmlItem('th', {}, 'Name'),
+    new HtmlItem('th', {}, 'Age')
+  ),
+  new HtmlItem('tr', {},
+    new HtmlItem('td', {}, 'John'),
+    new HtmlItem('td', {}, '30')
+  ),
+  new HtmlItem('tr', {},
+    new HtmlItem('td', {}, 'Alice'),
+    new HtmlItem('td', {}, '25')
+  )
+)
+```
