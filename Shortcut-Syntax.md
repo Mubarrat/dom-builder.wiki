@@ -1110,3 +1110,73 @@ $html.meter({ value: '30', min: '0', max: '100' })
 ```javascript
 new HtmlItem('meter', { value: '30', min: '0', max: '100' })
 ```
+
+## Example 49: Creating a Bolded Text Element
+
+### Shortcut Syntax:
+
+```javascript
+$html.b`Important text`
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('b', {}, 'Important text')
+```
+
+## Example 50: Creating a Subscript Element
+
+### Shortcut Syntax:
+
+```javascript
+$html.sub`Subscript`
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('sub', {}, 'Subscript')
+```
+
+## Example 51: Creating a Superscript Element
+
+### Shortcut Syntax:
+
+```javascript
+$html.sup`Superscript`
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('sup', {}, 'Superscript')
+```
+
+## Example 52: Creating a Strikethrough Text Element
+
+### Shortcut Syntax:
+
+```javascript
+$html.s`Strikethrough text`
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('s', {}, 'Strikethrough text')
+```
+
+## Example 53: Creating a Progress Bar Element
+
+### Shortcut Syntax:
+
+```javascript
+$html.progress({ value: '75', max: '100' })
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('progress', { value: '75', max: '100' })
+```
