@@ -1934,3 +1934,291 @@ new HtmlItem('div', { class: 'carousel' },
   )
 )
 ```
+
+## Example 86: Building a Contact Card
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'contact-card' },
+  $html.img({ src: 'avatar.png', alt: 'Profile Picture' }),
+  $html.h3('John Doe'),
+  $html.p('john@example.com')
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'contact-card' },
+  new HtmlItem('img', { src: 'avatar.png', alt: 'Profile Picture' }),
+  new HtmlItem('h3', {}, 'John Doe'),
+  new HtmlItem('p', {}, 'john@example.com')
+)
+```
+
+## Example 87: Constructing a Timeline
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'timeline' },
+  ...Array.from({ length: 5 }, (_, i) =>
+    $html.div({ class: 'timeline-item' }, `Event ${i + 1}`)
+  )
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'timeline' },
+  ...Array.from({ length: 5 }, (_, i) =>
+    new HtmlItem('div', { class: 'timeline-item' }, `Event ${i + 1}`)
+  )
+)
+```
+
+## Example 88: Creating an Audio Player
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'audio-player' },
+  $html.audio({ src: 'audio.mp3', controls: true })
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'audio-player' },
+  new HtmlItem('audio', { src: 'audio.mp3', controls: true })
+)
+```
+
+## Example 89: Crafting a Progress Bar
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'progress-bar', style: 'width: 70%;' })
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'progress-bar', style: 'width: 70%;' })
+```
+
+## Example 90: Generating a Dropdown Menu
+
+### Shortcut Syntax:
+
+```javascript
+$html.select({ class: 'dropdown' },
+  $html.option({ value: '1' }, 'Option 1'),
+  $html.option({ value: '2' }, 'Option 2'),
+  $html.option({ value: '3' }, 'Option 3')
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('select', { class: 'dropdown' },
+  new HtmlItem('option', { value: '1' }, 'Option 1'),
+  new HtmlItem('option', { value: '2' }, 'Option 2'),
+  new HtmlItem('option', { value: '3' }, 'Option 3')
+)
+```
+
+## Example 91: Constructing a Notification Badge
+
+### Shortcut Syntax:
+
+```javascript
+$html.span({ class: 'notification-badge' }, '10')
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('span', { class: 'notification-badge' }, '10')
+```
+
+## Example 92: Designing a Footer
+
+### Shortcut Syntax:
+
+```javascript
+$html.footer({ class: 'site-footer' },
+  $html.p('© 2023, All rights reserved.')
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('footer', { class: 'site-footer' },
+  new HtmlItem('p', {}, '© 2023, All rights reserved.')
+)
+```
+
+## Example 93: Creating a Login Form
+
+### Shortcut Syntax:
+
+```javascript
+$html.form({ class: 'login-form' },
+  $html.input({ type: 'text', placeholder: 'Username' }),
+  $html.input({ type: 'password', placeholder: 'Password' }),
+  $html.button('Login')
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('form', { class: 'login-form' },
+  new HtmlItem('input', { type: 'text', placeholder: 'Username' }),
+  new HtmlItem('input', { type: 'password', placeholder: 'Password' }),
+  new HtmlItem('button', {}, 'Login')
+)
+```
+
+## Example 94: Building a Video Player
+
+### Shortcut Syntax:
+
+```javascript
+$html.video({ src: 'video.mp4', controls: true })
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('video', { src: 'video.mp4', controls: true })
+```
+
+## Example 95: Constructing a Timeline
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'timeline' },
+  $html.div({ class: 'event' }, 'Event 1'),
+  $html.div({ class: 'event' }, 'Event 2'),
+  $html.div({ class: 'event' }, 'Event 3')
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'timeline' },
+  new HtmlItem('div', { class: 'event' }, 'Event 1'),
+  new HtmlItem('div', { class: 'event' }, 'Event 2'),
+  new HtmlItem('div', { class: 'event' }, 'Event 3')
+)
+```
+
+## Example 96: Generating an Image Gallery
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'image-gallery' },
+  ...Array.from({ length: 6 }, (_, i) =>
+    $html.img({ src: `image_${i + 1}.jpg`, alt: `Image ${i + 1}` })
+  )
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'image-gallery' },
+  ...Array.from({ length: 6 }, (_, i) =>
+    new HtmlItem('img', { src: `image_${i + 1}.jpg`, alt: `Image ${i + 1}` })
+  )
+)
+```
+
+## Example 97: Creating a Contact Card
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'contact-card' },
+  $html.h3('John Doe'),
+  $html.p('johndoe@example.com'),
+  $html.p('123-456-7890')
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'contact-card' },
+  new HtmlItem('h3', {}, 'John Doe'),
+  new HtmlItem('p', {}, 'johndoe@example.com'),
+  new HtmlItem('p', {}, '123-456-7890')
+)
+```
+
+## Example 98: Designing a Product Card
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'product-card' },
+  $html.img({ src: 'product.jpg', alt: 'Product' }),
+  $html.h4('Product Name'),
+  $html.p('$19.99')
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'product-card' },
+  new HtmlItem('img', { src: 'product.jpg', alt: 'Product' }),
+  new HtmlItem('h4', {}, 'Product Name'),
+  new HtmlItem('p', {}, '$19.99')
+)
+```
+
+## Example 99: Generating a Countdown Timer
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'countdown-timer' }, '03:25:10')
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'countdown-timer' }, '03:25:10')
+```
+
+## Example 100: Crafting an About Us Section
+
+### Shortcut Syntax:
+
+```javascript
+$html.section({ class: 'about-us' },
+  $html.h2('About Us'),
+  $html.p('This is our story...')
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('section', { class: 'about-us' },
+  new HtmlItem('h2', {}, 'About Us'),
+  new HtmlItem('p', {}, 'This is our story...')
+)
+```
