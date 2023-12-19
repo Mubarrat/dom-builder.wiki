@@ -33,6 +33,8 @@ new HtmlItem(tagName, {}, ...)
 ---
 # Examples:
 
+Special section, See our 100 examples of using our Html Builder.
+
 ## Example 1: Creating a Set of HTML Elements
 
 ### Shortcut Syntax:
