@@ -336,3 +336,85 @@ new HtmlItem('nav', {},
   new HtmlItem('a', { href: '#contact' }, 'Contact')
 )
 ```
+
+## Example 13: Embedding Videos
+
+### Original Syntax:
+
+```javascript
+$html.video({ src: 'path/to/video.mp4', controls: true })
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('video', { src: 'path/to/video.mp4', controls: true })
+```
+
+## Example 14: Formatted Text with Line Break
+
+### Original Syntax:
+
+```javascript
+$html.div(
+  $html.p`First paragraph`,
+  $html.br(),
+  $html.p`Second paragraph`
+)
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('div', {},
+  new HtmlItem('p', {}, 'First paragraph'),
+  new HtmlItem('br', {}),
+  new HtmlItem('p', {}, 'Second paragraph')
+)
+```
+
+## Example 15: Horizontal Rule and Dividing Content
+
+### Original Syntax:
+
+```javascript
+$html.section(
+  $html.h2`Section Title`,
+  $html.hr(),
+  $html.p`Section content`
+)
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('section', {},
+  new HtmlItem('h2', {}, 'Section Title'),
+  new HtmlItem('hr', {}),
+  new HtmlItem('p', {}, 'Section content')
+)
+```
+
+## Example 16: Creating a Definition List
+
+### Original Syntax:
+
+```javascript
+$html.dl(
+  $html.dt`Term 1`,
+  $html.dd`Description 1`,
+  $html.dt`Term 2`,
+  $html.dd`Description 2`
+)
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('dl', {},
+  new HtmlItem('dt', {}, 'Term 1'),
+  new HtmlItem('dd', {}, 'Description 1'),
+  new HtmlItem('dt', {}, 'Term 2'),
+  new HtmlItem('dd', {}, 'Description 2')
+)
+```
