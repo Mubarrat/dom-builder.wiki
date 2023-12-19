@@ -167,7 +167,7 @@ new HtmlItem('form', { id: 'myForm', class: 'custom-form' },
 )
 ```
 
-## Example 6: Dynamic List
+## Example 6: Unordered List
 
 ### Original Syntax:
 
@@ -214,5 +214,125 @@ new HtmlItem('section', {},
     new HtmlItem('a', { href: '#about' }, 'About'),
     new HtmlItem('a', { href: '#contact' }, 'Contact')
   )
+)
+```
+
+## Example 8: Table Structure
+
+### Original Syntax:
+
+```javascript
+$html.table(
+  $html.thead(
+    $html.tr(
+      $html.th`Name`,
+      $html.th`Age`
+    )
+  ),
+  $html.tbody(
+    $html.tr(
+      $html.td`John Doe`,
+      $html.td`30`
+    ),
+    $html.tr(
+      $html.td`Jane Smith`,
+      $html.td`25`
+    )
+  )
+)
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('table', {},
+  new HtmlItem('thead', {},
+    new HtmlItem('tr', {},
+      new HtmlItem('th', {}, 'Name'),
+      new HtmlItem('th', {}, 'Age')
+    )
+  ),
+  new HtmlItem('tbody', {},
+    new HtmlItem('tr', {},
+      new HtmlItem('td', {}, 'John Doe'),
+      new HtmlItem('td', {}, '30')
+    ),
+    new HtmlItem('tr', {},
+      new HtmlItem('td', {}, 'Jane Smith'),
+      new HtmlItem('td', {}, '25')
+    )
+  )
+)
+```
+
+## Example 9: Ordered List
+
+### Original Syntax:
+
+```javascript
+$html.ol(
+  $html.li`Item 1`,
+  $html.li`Item 2`,
+  $html.li`Item 3`
+)
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('ol', {},
+  new HtmlItem('li', {}, 'Item 1'),
+  new HtmlItem('li', {}, 'Item 2'),
+  new HtmlItem('li', {}, 'Item 3')
+)
+```
+
+## Example 10: Formatted Text
+
+### Original Syntax:
+
+```javascript
+$html.span({ style: { fontWeight: 'bold', color: 'blue' } }, 'Important Text')
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('span', { style: { fontWeight: 'bold', color: 'blue' } }, 'Important Text')
+```
+
+## Example 11: Image Embed
+
+### Original Syntax:
+
+```javascript
+$html.img({ src: 'path/to/image.jpg', alt: 'Image' })
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('img', { src: 'path/to/image.jpg', alt: 'Image' })
+```
+
+## Example 12: Link List
+
+### Original Syntax:
+
+```javascript
+$html.nav(
+  $html.a({ href: '#home' }, 'Home'),
+  $html.a({ href: '#about' }, 'About'),
+  $html.a({ href: '#contact' }, 'Contact')
+)
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('nav', {},
+  new HtmlItem('a', { href: '#home' }, 'Home'),
+  new HtmlItem('a', { href: '#about' }, 'About'),
+  new HtmlItem('a', { href: '#contact' }, 'Contact')
 )
 ```
