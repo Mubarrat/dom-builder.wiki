@@ -560,3 +560,135 @@ new HtmlItem('address', {},
   new HtmlItem('p', {}, 'City, Country')
 )
 ```
+
+## Example 23: Creating a Select Element with Options
+
+### Original Syntax:
+
+```javascript
+$html.select(
+  $html.option({ value: 'apple' }, 'Apple'),
+  $html.option({ value: 'orange' }, 'Orange'),
+  $html.option({ value: 'banana' }, 'Banana')
+)
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('select', {},
+  new HtmlItem('option', { value: 'apple' }, 'Apple'),
+  new HtmlItem('option', { value: 'orange' }, 'Orange'),
+  new HtmlItem('option', { value: 'banana' }, 'Banana')
+)
+```
+
+## Example 24: Creating a Figure Element
+
+### Original Syntax:
+
+```javascript
+$html.figure(
+  $html.img({ src: 'path/to/image.jpg', alt: 'Image Description' }),
+  $html.figcaption`Image Caption`
+)
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('figure', {},
+  new HtmlItem('img', { src: 'path/to/image.jpg', alt: 'Image Description' }),
+  new HtmlItem('figcaption', {}, 'Image Caption')
+)
+```
+
+## Example 25: Creating an Ordered List with Nested Lists
+
+### Original Syntax:
+
+```javascript
+$html.ol(
+  $html.li`Item 1`,
+  $html.li`Item 2`,
+  $html.li(
+    $html.ul(
+      $html.li`Nested Item 1`,
+      $html.li`Nested Item 2`
+    )
+  )
+)
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('ol', {},
+  new HtmlItem('li', {}, 'Item 1'),
+  new HtmlItem('li', {}, 'Item 2'),
+  new HtmlItem('li', {},
+    new HtmlItem('ul', {},
+      new HtmlItem('li', {}, 'Nested Item 1'),
+      new HtmlItem('li', {}, 'Nested Item 2')
+    )
+  )
+)
+```
+
+## Example 26: Creating a Range Input Element
+
+### Original Syntax:
+
+```javascript
+$html.input({ type: 'range', min: 0, max: 100, value: 50 })
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('input', { type: 'range', min: 0, max: 100, value: 50 })
+```
+
+## Example 27: Creating a Progress Element
+
+### Original Syntax:
+
+```javascript
+$html.progress({ value: 60, max: 100 })
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('progress', { value: 60, max: 100 })
+```
+
+## Example 28: Creating a Math Element
+
+### Original Syntax:
+
+```javascript
+$html.math(
+  $html.mrow(
+    $html.mn`2`,
+    $html.mo`+`,
+    $html.mn`2`,
+    $html.mo`=`,
+    $html.mn`4`
+  )
+)
+```
+
+### Transformed Syntax:
+
+```javascript
+new HtmlItem('math', {},
+  new HtmlItem('mrow', {},
+    new HtmlItem('mn', {}, '2'),
+    new HtmlItem('mo', {}, '+'),
+    new HtmlItem('mn', {}, '2'),
+    new HtmlItem('mo', {}, '='),
+    new HtmlItem('mn', {}, '4')
+  )
+)
+```
