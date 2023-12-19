@@ -956,3 +956,84 @@ new HtmlItem('footer', {},
   new HtmlItem('p', {}, '© 2023 MyWebsite. All rights reserved.')
 )
 ```
+
+## Example 41: Creating a Range Input Element
+
+### Shortcut Syntax:
+
+```javascript
+$html.input({ type: 'range', min: '0', max: '100', value: '50' })
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('input', { type: 'range', min: '0', max: '100', value: '50' })
+```
+
+## Example 42: Creating a Main Element with Sections
+
+### Shortcut Syntax:
+
+```javascript
+$html.main(
+  $html.section(
+    $html.h2`Section 1`,
+    $html.p`Content for Section 1`
+  ),
+  $html.section(
+    $html.h2`Section 2`,
+    $html.p`Content for Section 2`
+  )
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('main', {},
+  new HtmlItem('section', {},
+    new HtmlItem('h2', {}, 'Section 1'),
+    new HtmlItem('p', {}, 'Content for Section 1')
+  ),
+  new HtmlItem('section', {},
+    new HtmlItem('h2', {}, 'Section 2'),
+    new HtmlItem('p', {}, 'Content for Section 2')
+  )
+)
+```
+
+## Example 43: Creating a Custom Dialog Box
+
+### Shortcut Syntax:
+
+```javascript
+$html.dialog(
+  { open: true },
+  $html.h2`Dialog Title`,
+  $html.p`This is a custom dialog box.`
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('dialog', { open: true },
+  new HtmlItem('h2', {}, 'Dialog Title'),
+  new HtmlItem('p', {}, 'This is a custom dialog box.')
+)
+```
+
+## Example 44: Creating a Script Element
+
+### Shortcut Syntax:
+
+```javascript
+$html.script({ src: 'path/to/script.js' })
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('script', { src: 'path/to/script.js' })
+```
