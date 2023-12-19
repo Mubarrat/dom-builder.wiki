@@ -12,7 +12,7 @@ const myDivElement = $html.div({ class: "container", id: "myContainer" },
 // Appending the created div to the body of the document when the window loads.
 window.onload = () => document.body.appendChild(myDivElement);
 ```
-## Explanation:
+### Explanation:
 1. Creating a Div Element:
    * `const myDivElement = $html.div(...)` creates a `<div>` element using the library.
    * Attributes like `class` and `id` are added to the `<div>`
@@ -39,7 +39,7 @@ const elementSet = $html(
 window.onload = () => document.body.appendChild(elementSet);
 ```
 
-## Explanation
+### Explanation
 1. Creating a set of elements:
    * `const elementSet = $html(...)` constructs a set of elements containing `<h1>` and a `<p>` element using the HTML builder library.
 2. Building the HTML Elements:
@@ -129,7 +129,7 @@ const divElement = styledDiv.build();
 window.onload = () => document.body.appendChild(divElement);
 ```
 
-## Explanation:
+### Explanation:
 
 - `class`: Adds a CSS class to the `<div>` element.
 - `style`: Applies inline CSS styles to the `<div>` element.
@@ -157,7 +157,7 @@ const complexElement = $html.div({ class: 'complex-container' },
 window.onload = () => document.body.appendChild(complexElement);
 ```
 
-## Explanation:
+### Explanation:
 
 - `class`: Adds a CSS class to the top-level `<div>` element.
 - `h2`: Creates a heading within the `<div>`.
@@ -205,7 +205,7 @@ const form = $html.form(
 window.onload = () => document.body.appendChild(form);
 ```
 
-## Explanation:
+### Explanation:
 
 - `id`: Assigns an identifier to the form for targeting in CSS or JavaScript.
 - `class`: Adds a specific class to style the form using CSS.
