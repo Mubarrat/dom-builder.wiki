@@ -217,5 +217,3 @@ window.onload = () => document.body.appendChild(form);
 - `button`: Generates a submit button to trigger the form submission.
 
 When the window loads, the created form is appended to the body of the HTML document, ready for user interaction.
-
-# Wants More code sample and examples.
