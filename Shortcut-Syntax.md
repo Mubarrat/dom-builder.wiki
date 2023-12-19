@@ -4,13 +4,13 @@ The HTML Builder's transformation capability is impressively automatic. It conve
 
 ## 1. Creating a Set of Elements
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html(...)
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new Html(...)
@@ -18,13 +18,13 @@ new Html(...)
 
 ## 2. Getting an Element
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html[tagName]({}, ...)
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem(tagName, {}, ...)
@@ -35,7 +35,7 @@ new HtmlItem(tagName, {}, ...)
 
 ## Example 1: Creating a Set of HTML Elements
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.div({ class: 'container' },
@@ -44,7 +44,7 @@ $html.div({ class: 'container' },
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('div', { class: 'container' },
@@ -55,13 +55,13 @@ new HtmlItem('div', { class: 'container' },
 
 ## Example 2: Getting a Single HTML Element
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.button({ type: 'submit' }, 'Submit')
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('button', { type: 'submit' }, 'Submit')
@@ -69,7 +69,7 @@ new HtmlItem('button', { type: 'submit' }, 'Submit')
 
 ## Example 3: Nested Elements
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.div(
@@ -81,7 +81,7 @@ $html.div(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('div', {},
@@ -95,7 +95,7 @@ new HtmlItem('div', {},
 
 ## Example 4: Complex Structure
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.section(
@@ -113,7 +113,7 @@ $html.section(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('section', {},
@@ -133,7 +133,7 @@ new HtmlItem('section', {},
 
 ## Example 5: Custom Form
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.form({ id: 'myForm', class: 'custom-form' },
@@ -150,7 +150,7 @@ $html.form({ id: 'myForm', class: 'custom-form' },
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('form', { id: 'myForm', class: 'custom-form' },
@@ -169,7 +169,7 @@ new HtmlItem('form', { id: 'myForm', class: 'custom-form' },
 
 ## Example 6: Unordered List
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.ul(
@@ -179,7 +179,7 @@ $html.ul(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('ul', {},
@@ -191,7 +191,7 @@ new HtmlItem('ul', {},
 
 ## Example 7: Heading with Links
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.section(
@@ -204,7 +204,7 @@ $html.section(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('section', {},
@@ -219,7 +219,7 @@ new HtmlItem('section', {},
 
 ## Example 8: Table Structure
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.table(
@@ -242,7 +242,7 @@ $html.table(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('table', {},
@@ -267,7 +267,7 @@ new HtmlItem('table', {},
 
 ## Example 9: Ordered List
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.ol(
@@ -277,7 +277,7 @@ $html.ol(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('ol', {},
@@ -289,13 +289,13 @@ new HtmlItem('ol', {},
 
 ## Example 10: Formatted Text
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.span({ style: { fontWeight: 'bold', color: 'blue' } }, 'Important Text')
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('span', { style: { fontWeight: 'bold', color: 'blue' } }, 'Important Text')
@@ -303,13 +303,13 @@ new HtmlItem('span', { style: { fontWeight: 'bold', color: 'blue' } }, 'Importan
 
 ## Example 11: Image Embed
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.img({ src: 'path/to/image.jpg', alt: 'Image' })
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('img', { src: 'path/to/image.jpg', alt: 'Image' })
@@ -317,7 +317,7 @@ new HtmlItem('img', { src: 'path/to/image.jpg', alt: 'Image' })
 
 ## Example 12: Link List
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.nav(
@@ -327,7 +327,7 @@ $html.nav(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('nav', {},
@@ -339,13 +339,13 @@ new HtmlItem('nav', {},
 
 ## Example 13: Embedding Videos
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.video({ src: 'path/to/video.mp4', controls: true })
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('video', { src: 'path/to/video.mp4', controls: true })
@@ -353,7 +353,7 @@ new HtmlItem('video', { src: 'path/to/video.mp4', controls: true })
 
 ## Example 14: Formatted Text with Line Break
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.div(
@@ -363,7 +363,7 @@ $html.div(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('div', {},
@@ -375,7 +375,7 @@ new HtmlItem('div', {},
 
 ## Example 15: Horizontal Rule and Dividing Content
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.section(
@@ -385,7 +385,7 @@ $html.section(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('section', {},
@@ -397,7 +397,7 @@ new HtmlItem('section', {},
 
 ## Example 16: Creating a Definition List
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.dl(
@@ -408,7 +408,7 @@ $html.dl(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('dl', {},
@@ -421,7 +421,7 @@ new HtmlItem('dl', {},
 
 ## Example 17: Creating an Abbreviation List
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.abbr({ title: 'Hypertext Markup Language' }, 'HTML'),
@@ -429,7 +429,7 @@ $html.abbr({ title: 'Cascading Style Sheet' }, 'CSS'),
 $html.abbr({ title: 'JavaScript' }, 'JS'),
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('abbr', { title: 'Hypertext Markup Language' }, 'HTML'),
@@ -439,7 +439,7 @@ new HtmlItem('abbr', { title: 'JavaScript' }, 'JS'),
 
 ## Example 18: Creating a Code Block
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.pre(
@@ -447,7 +447,7 @@ $html.pre(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('pre', {},
@@ -457,7 +457,7 @@ new HtmlItem('pre', {},
 
 ## Example 19: Creating a Set of Tables
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.table(
@@ -480,7 +480,7 @@ $html.table(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('table', {},
@@ -505,7 +505,7 @@ new HtmlItem('table', {},
 
 ## Example 20: Creating a Set of Definition Terms
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.dl(
@@ -516,7 +516,7 @@ $html.dl(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('dl', {},
@@ -529,13 +529,13 @@ new HtmlItem('dl', {},
 
 ## Example 21: Creating an Audio Element
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.audio({ src: 'path/to/audio.mp3', controls: true })
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('audio', { src: 'path/to/audio.mp3', controls: true })
@@ -543,7 +543,7 @@ new HtmlItem('audio', { src: 'path/to/audio.mp3', controls: true })
 
 ## Example 22: Creating an Address Block
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.address(
@@ -552,7 +552,7 @@ $html.address(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('address', {},
@@ -563,7 +563,7 @@ new HtmlItem('address', {},
 
 ## Example 23: Creating a Select Element with Options
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.select(
@@ -573,7 +573,7 @@ $html.select(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('select', {},
@@ -585,7 +585,7 @@ new HtmlItem('select', {},
 
 ## Example 24: Creating a Figure Element
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.figure(
@@ -594,7 +594,7 @@ $html.figure(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('figure', {},
@@ -605,7 +605,7 @@ new HtmlItem('figure', {},
 
 ## Example 25: Creating an Ordered List with Nested Lists
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.ol(
@@ -620,7 +620,7 @@ $html.ol(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('ol', {},
@@ -637,13 +637,13 @@ new HtmlItem('ol', {},
 
 ## Example 26: Creating a Range Input Element
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.input({ type: 'range', min: 0, max: 100, value: 50 })
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('input', { type: 'range', min: 0, max: 100, value: 50 })
@@ -651,13 +651,13 @@ new HtmlItem('input', { type: 'range', min: 0, max: 100, value: 50 })
 
 ## Example 27: Creating a Progress Element
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.progress({ value: 60, max: 100 })
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('progress', { value: 60, max: 100 })
@@ -665,7 +665,7 @@ new HtmlItem('progress', { value: 60, max: 100 })
 
 ## Example 28: Creating a Math Element
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.math(
@@ -679,7 +679,7 @@ $html.math(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('math', {},
@@ -695,7 +695,7 @@ new HtmlItem('math', {},
 
 ## Example 29: Creating a Blockquote Element with a Citation
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.blockquote(
@@ -704,7 +704,7 @@ $html.blockquote(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('blockquote', {},
@@ -715,13 +715,13 @@ new HtmlItem('blockquote', {},
 
 ## Example 30: Creating a Video Element
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.video({ src: 'path/to/video.mp4', controls: true })
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('video', { src: 'path/to/video.mp4', controls: true })
@@ -729,7 +729,7 @@ new HtmlItem('video', { src: 'path/to/video.mp4', controls: true })
 
 ## Example 31: Creating a Details Element with Summary
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.details(
@@ -738,7 +738,7 @@ $html.details(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('details', {},
@@ -749,7 +749,7 @@ new HtmlItem('details', {},
 
 ## Example 32: Creating a Table Element with Rows and Cells
 
-### Original Syntax:
+### Shortcut Syntax:
 
 ```javascript
 $html.table(
@@ -768,7 +768,7 @@ $html.table(
 )
 ```
 
-### Transformed Syntax:
+### Long Syntax:
 
 ```javascript
 new HtmlItem('table', {},
