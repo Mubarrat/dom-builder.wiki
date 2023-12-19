@@ -107,7 +107,7 @@ const paragraph = $html.p`This is a paragraph.`;
 const heading = $html.h1`This is a heading.`;
 ```
 
-# Example Usage:
+### Example Usage:
 
 ```javascript
 // Create HTML elements using factory functions
@@ -118,3 +118,9 @@ const heading = $html.h1`This is a heading.`;
 document.body.appendChild(paragraph.build());
 document.body.appendChild(heading.build());
 ```
+
+## `$html(...)`
+
+- **Purpose**: Shortcut method for creating a set of HTML elements.
+
+## To learn more about shortcut syntax, visit the [Shortcut Syntax Page](link-to-your-shortcut-syntax-page).
