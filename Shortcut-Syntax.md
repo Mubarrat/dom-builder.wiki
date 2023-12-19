@@ -786,3 +786,91 @@ new HtmlItem('table', {},
   )
 )
 ```
+
+## Example 33: Creating a Form with Radio Buttons
+
+### Shortcut Syntax:
+
+```javascript
+$html.form(
+  $html.label`Option 1`,
+  $html.input({ type: 'radio', name: 'option', value: '1' }),
+  $html.br(),
+  $html.label`Option 2`,
+  $html.input({ type: 'radio', name: 'option', value: '2' }),
+  $html.br(),
+  $html.label`Option 3`,
+  $html.input({ type: 'radio', name: 'option', value: '3' })
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('form', {},
+  new HtmlItem('label', {}, 'Option 1'),
+  new HtmlItem('input', { type: 'radio', name: 'option', value: '1' }),
+  new HtmlItem('br', {}),
+  new HtmlItem('label', {}, 'Option 2'),
+  new HtmlItem('input', { type: 'radio', name: 'option', value: '2' }),
+  new HtmlItem('br', {}),
+  new HtmlItem('label', {}, 'Option 3'),
+  new HtmlItem('input', { type: 'radio', name: 'option', value: '3' })
+)
+```
+
+## Example 34: Creating a Range Input Element
+
+### Shortcut Syntax:
+
+```javascript
+$html.input({ type: 'range', min: '0', max: '100', value: '50' })
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('input', { type: 'range', min: '0', max: '100', value: '50' })
+```
+
+## Example 35: Creating a Figure with Image and Caption
+
+### Shortcut Syntax:
+
+```javascript
+$html.figure(
+  $html.img({ src: 'path/to/image.jpg', alt: 'Image' }),
+  $html.figcaption`Image Caption`
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('figure', {},
+  new HtmlItem('img', { src: 'path/to/image.jpg', alt: 'Image' }),
+  new HtmlItem('figcaption', {}, 'Image Caption')
+)
+```
+
+## Example 36: Creating a Datalist Element with Options
+
+### Shortcut Syntax:
+
+```javascript
+$html.datalist(
+  $html.option({ value: 'Option 1' }),
+  $html.option({ value: 'Option 2' }),
+  $html.option({ value: 'Option 3' })
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('datalist', {},
+  new HtmlItem('option', { value: 'Option 1' }),
+  new HtmlItem('option', { value: 'Option 2' }),
+  new HtmlItem('option', { value: 'Option 3' })
+)
+```
