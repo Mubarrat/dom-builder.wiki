@@ -33,7 +33,7 @@ new HtmlItem(tagName, {}, ...)
 ---
 # Examples:
 
-Special section, See our 100 examples of using our Html Builder.
+Most special section, See our 105 examples of using our Html Builder library.
 
 ## Example 1: Creating a Set of HTML Elements
 
@@ -2222,5 +2222,163 @@ $html.section({ class: 'about-us' },
 new HtmlItem('section', { class: 'about-us' },
   new HtmlItem('h2', {}, 'About Us'),
   new HtmlItem('p', {}, 'This is our story...')
+)
+```
+
+## Example 101: Displaying an Animated SVG
+
+### Shortcut Syntax:
+
+```javascript
+$html.svg({ width: '100', height: '100' },
+  $html.circle({
+    cx: '50',
+    cy: '50',
+    r: '40',
+    fill: 'transparent',
+    'stroke-width': '8',
+    stroke: 'blue',
+    'stroke-dasharray': '251',
+    'stroke-dashoffset': '251',
+    animate: [
+      {
+        attributeName: 'stroke-dashoffset',
+        from: '251',
+        to: '0',
+        dur: '2s',
+        fill: 'freeze'
+      }
+    ]
+  })
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('svg', { width: '100', height: '100' },
+  new HtmlItem('circle', {
+    cx: '50',
+    cy: '50',
+    r: '40',
+    fill: 'transparent',
+    'stroke-width': '8',
+    stroke: 'blue',
+    'stroke-dasharray': '251',
+    'stroke-dashoffset': '251'
+  },
+  new HtmlItem('animate', {
+    attributeName: 'stroke-dashoffset',
+    from: '251',
+    to: '0',
+    dur: '2s',
+    fill: 'freeze'
+  }))
+)
+```
+
+## Example 102: Constructing a Card Component
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'card' },
+  $html.img({ src: 'image.jpg', alt: 'Image', class: 'card-image' }),
+  $html.div({ class: 'card-content' },
+    $html.h2('Card Title'),
+    $html.p('Card Description')
+  )
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'card' },
+  new HtmlItem('img', { src: 'image.jpg', alt: 'Image', class: 'card-image' }),
+  new HtmlItem('div', { class: 'card-content' },
+    new HtmlItem('h2', {}, 'Card Title'),
+    new HtmlItem('p', {}, 'Card Description')
+  )
+)
+```
+
+## Example 103: Building an Accordion
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'accordion' },
+  $html.div({ class: 'accordion-item' },
+    $html.div({ class: 'accordion-title' }, 'Section 1'),
+    $html.div({ class: 'accordion-content' }, 'Content 1')
+  ),
+  $html.div({ class: 'accordion-item' },
+    $html.div({ class: 'accordion-title' }, 'Section 2'),
+    $html.div({ class: 'accordion-content' }, 'Content 2')
+  )
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'accordion' },
+  new HtmlItem('div', { class: 'accordion-item' },
+    new HtmlItem('div', { class: 'accordion-title' }, 'Section 1'),
+    new HtmlItem('div', { class: 'accordion-content' }, 'Content 1')
+  ),
+  new HtmlItem('div', { class: 'accordion-item' },
+    new HtmlItem('div', { class: 'accordion-title' }, 'Section 2'),
+    new HtmlItem('div', { class: 'accordion-content' }, 'Content 2')
+  )
+)
+```
+
+## Example 104: Creating a Notification Box
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'notification-box' }, 'This is a notification')
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'notification-box' }, 'This is a notification')
+```
+
+## Example 105: Designing a Timeline
+
+### Shortcut Syntax:
+
+```javascript
+$html.div({ class: 'timeline' },
+  $html.div({ class: 'timeline-item' },
+    $html.div({ class: 'timeline-content' }, 'Event 1')
+  ),
+  $html.div({ class: 'timeline-item' },
+    $html.div({ class: 'timeline-content' }, 'Event 2')
+  ),
+  $html.div({ class: 'timeline-item' },
+    $html.div({ class: 'timeline-content' }, 'Event 3')
+  )
+)
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('div', { class: 'timeline' },
+  new HtmlItem('div', { class: 'timeline-item' },
+    new HtmlItem('div', { class: 'timeline-content' }, 'Event 1')
+  ),
+  new HtmlItem('div', { class: 'timeline-item' },
+    new HtmlItem('div', { class: 'timeline-content' }, 'Event 2')
+  ),
+  new HtmlItem('div', { class: 'timeline-item' },
+    new HtmlItem('div', { class: 'timeline-content' }, 'Event 3')
+  )
 )
 ```
