@@ -1180,3 +1180,73 @@ $html.progress({ value: '75', max: '100' })
 ```javascript
 new HtmlItem('progress', { value: '75', max: '100' })
 ```
+
+## Example 54: Creating a Marked Text Element
+
+### Shortcut Syntax:
+
+```javascript
+$html.mark`Highlighted text`
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('mark', {}, 'Highlighted text')
+```
+
+## Example 55: Creating a Keyboard Input Element
+
+### Shortcut Syntax:
+
+```javascript
+$html.kbd`Ctrl + C`
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('kbd', {}, 'Ctrl + C')
+```
+
+## Example 56: Creating a Inline Quote Element
+
+### Shortcut Syntax:
+
+```javascript
+$html.q`"Inline quote"`
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('q', {}, '"Inline quote"')
+```
+
+## Example 57: Creating a Variable Element
+
+### Shortcut Syntax:
+
+```javascript
+$html.var`x`
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('var', {}, 'x')
+```
+
+## Example 58: Creating a Sample Output Element
+
+### Shortcut Syntax:
+
+```javascript
+$html.samp`Output`
+```
+
+### Long Syntax:
+
+```javascript
+new HtmlItem('samp', {}, 'Output')
+```
