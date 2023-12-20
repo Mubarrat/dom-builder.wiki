@@ -22,7 +22,7 @@ html-builder
 └── html.min.js
 ```
 
-### Link
+### Or, link without downloading
 ```
 https://cdn.jsdelivr.net/gh/Mubarrat/html-builder@2.x/dist/html.js
 ```
@@ -30,6 +30,9 @@ For the minimized version, the link is
 ```
 https://cdn.jsdelivr.net/gh/Mubarrat/html-builder@2.x/dist/html.min.js
 ```
+
+### For install via npm,
+Visit our [package page](https://github.com/Mubarrat/html-builder/pkgs/npm/html-builder).
 
 ## Usage
 
