@@ -427,7 +427,7 @@ new HtmlItem('dl', {},
 
 ```javascript
 $html.abbr({ title: 'Hypertext Markup Language' }, 'HTML'),
-$html.abbr({ title: 'Cascading Style Sheet' }, 'CSS'),
+$html.abbr({ title: 'Cascading Style Sheets' }, 'CSS'),
 $html.abbr({ title: 'JavaScript' }, 'JS'),
 ```
 
