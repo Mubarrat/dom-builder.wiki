@@ -435,7 +435,7 @@ $html.abbr({ title: 'JavaScript' }, 'JS'),
 
 ```javascript
 new HtmlItem('abbr', { title: 'Hypertext Markup Language' }, 'HTML'),
-new HtmlItem('abbr', { title: 'Cascading Style Sheet' }, 'CSS'),
+new HtmlItem('abbr', { title: 'Cascading Style Sheets' }, 'CSS'),
 new HtmlItem('abbr', { title: 'JavaScript' }, 'JS'),
 ```
 
