@@ -445,7 +445,7 @@ new HtmlItem('abbr', { title: 'JavaScript' }, 'JS'),
 
 ```javascript
 $html.pre(
-  $html.code(`console.log('Hello, world!');`)
+  $html.code`console.log('Hello, world!');`
 )
 ```
 
@@ -453,7 +453,7 @@ $html.pre(
 
 ```javascript
 new HtmlItem('pre', {},
-  new HtmlItem('code', {}, `console.log('Hello, world!');`)
+  new HtmlItem('code', {}, "console.log('Hello, world!');")
 )
 ```
 
@@ -1468,9 +1468,7 @@ $html.form({ class: 'poll-form' },
   $html.label`Option 2`,
   $html.input({ type: 'radio', name: 'poll', value: 'Option 3' }),
   $html.label`Option 3`,
-  $html.button({ type: 'submit'
-
- }, 'Vote')
+  $html.button({ type: 'submit' }, 'Vote')
 )
 ```
 
@@ -1787,10 +1785,10 @@ new HtmlItem('div', { class: 'todo-list' },
 $html.div({ class: 'calculator' },
   $html.input({ type: 'text', class: 'display', value: '0' }),
   $html.div(
-    $html.button('7'),
-    $html.button('8'),
-    $html.button('9'),
-    $html.button('+')
+    $html.button`7`,
+    $html.button`8`,
+    $html.button`9`,
+    $html.button`+`
   ),
   // ... rest of the calculator buttons
 )
@@ -1819,7 +1817,7 @@ new HtmlItem('div', { class: 'calculator' },
 $html.div({ class: 'chat-container' },
   $html.div({ class: 'chat-messages' }),
   $html.input({ type: 'text', class: 'message-input', placeholder: 'Type your message...' }),
-  $html.button('Send')
+  $html.button`Send`
 )
 ```
 
@@ -1863,7 +1861,7 @@ new HtmlItem('div', { class: 'clock' },
 $html.div({ class: 'modal' },
   $html.div({ class: 'modal-content' },
     $html.span({ class: 'close' }, '×'),
-    $html.p('This is a modal popup!')
+    $html.p`This is a modal popup!`
   )
 )
 ```
@@ -1944,8 +1942,8 @@ new HtmlItem('div', { class: 'carousel' },
 ```javascript
 $html.div({ class: 'contact-card' },
   $html.img({ src: 'avatar.png', alt: 'Profile Picture' }),
-  $html.h3('John Doe'),
-  $html.p('john@example.com')
+  $html.h3`John Doe`,
+  $html.p`john@example.com`
 )
 ```
 
@@ -2055,7 +2053,7 @@ new HtmlItem('span', { class: 'notification-badge' }, '10')
 
 ```javascript
 $html.footer({ class: 'site-footer' },
-  $html.p('© 2023, All rights reserved.')
+  $html.p`© 2023, All rights reserved.`
 )
 ```
 
@@ -2075,7 +2073,7 @@ new HtmlItem('footer', { class: 'site-footer' },
 $html.form({ class: 'login-form' },
   $html.input({ type: 'text', placeholder: 'Username' }),
   $html.input({ type: 'password', placeholder: 'Password' }),
-  $html.button('Login')
+  $html.button`Login`
 )
 ```
 
@@ -2153,9 +2151,9 @@ new HtmlItem('div', { class: 'image-gallery' },
 
 ```javascript
 $html.div({ class: 'contact-card' },
-  $html.h3('John Doe'),
-  $html.p('johndoe@example.com'),
-  $html.p('123-456-7890')
+  $html.h3`John Doe`,
+  $html.p`johndoe@example.com`,
+  $html.p`123-456-7890`
 )
 ```
 
@@ -2176,8 +2174,8 @@ new HtmlItem('div', { class: 'contact-card' },
 ```javascript
 $html.div({ class: 'product-card' },
   $html.img({ src: 'product.jpg', alt: 'Product' }),
-  $html.h4('Product Name'),
-  $html.p('$19.99')
+  $html.h4`Product Name`,
+  $html.p`$19.99`
 )
 ```
 
@@ -2211,8 +2209,8 @@ new HtmlItem('div', { class: 'countdown-timer' }, '03:25:10')
 
 ```javascript
 $html.section({ class: 'about-us' },
-  $html.h2('About Us'),
-  $html.p('This is our story...')
+  $html.h2`About Us`,
+  $html.p`This is our story...`
 )
 ```
 
@@ -2285,8 +2283,8 @@ new HtmlItem('svg', { width: '100', height: '100' },
 $html.div({ class: 'card' },
   $html.img({ src: 'image.jpg', alt: 'Image', class: 'card-image' }),
   $html.div({ class: 'card-content' },
-    $html.h2('Card Title'),
-    $html.p('Card Description')
+    $html.h2`Card Title`,
+    $html.p`Card Description`
   )
 )
 ```
