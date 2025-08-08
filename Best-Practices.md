@@ -1,163 +1,234 @@
-# Best Practices
+# **Best Practices – DOM Builder & Reactivity Library**
 
-This guide outlines recommended practices for using **Dom-Builder** effectively in real-world applications.
-
----
-
-## Use Declarative Syntax
-
-The declarative `$html.tag(...)` syntax is the core of Dom-Builder. It is more concise and readable than the old `new HtmlItem(...)` format.
-
-### ✅ Do:
-
-```js
-$html.form({ id: "loginForm" },
-  $html.label({ for: "username" }, "Username"),
-  $html.input({ id: "username", type: "text" }),
-  $html.button({ type: "submit" }, "Submit")
-);
-```
-
-### ❌ Avoid:
-
-```js
-new HtmlItem("form", { id: "loginForm" },
-  new HtmlItem("label", { for: "username" }, "Username"),
-  new HtmlItem("input", { id: "username", type: "text" }),
-  new HtmlItem("button", { type: "submit" }, "Submit")
-);
-```
+This guide outlines recommended usage patterns for building reactive UIs with `baseObservable`, `observable`, `arrayObservable`, computed observables, and DOM builder functions.
 
 ---
 
-## Prefer Reusable Component Functions
+## **1. Understanding the Core Reactive Primitives**
 
-Encapsulate reusable DOM trees into functions.
+### 1.1 `baseObservable`
 
-```js
-function inputField(label, id, type = "text") {
-  return [
-    $html.label({ for: id }, label),
-    $html.input({ id, type })
-  ];
+* **Purpose:** The low-level building block for observables.
+* **Accepts:** Only a **function** to define how to get the value.
+* **Usage:**
+
+  * Intended for internal use or creating custom derived observables.
+  * Avoid direct use in app code.
+
+```ts
+function customObservable(getterFn) {
+	const base = baseObservable(getterFn);
+	// Extend logic here
+	return base;
 }
-
-$html.div({ class: "form" },
-  inputField("Username", "username"),
-  inputField("Password", "password", "password")
-);
 ```
 
 ---
 
-## Minimize Direct DOM Access
+### 1.2 `observable`
 
-Let Dom-Builder handle DOM creation instead of manipulating DOM directly via `document.createElement()` or `innerHTML`.
+* **Purpose:** Holds a single reactive value.
+* **Accepts:** Any type of initial value.
+* **Usage:** Use for scalars, objects, or non-array data.
 
----
-
-## Use `observable()` for Reactive State
-
-Reactive state is optional, but recommended for dynamic interfaces.
-
-```js
-const username = observable("guest");
-
-const view = (() => $html.div(
-  $html.input(username.bindToSource()),
-  $html.p("Hello, ", username)
-)).reupdate(username);
-```
-
----
-
-## Use `computed(...)` for Derived State
-
-Encapsulate logic that depends on observables in `computed(...)` blocks.
-
-```js
+```ts
 const count = observable(0);
-const message = (() => `You clicked ${count()} times`).computed(count);
 
-(() => $html.div(
-  $html.button({ onclick: () => count.set(count() + 1) }, "Click Me"),
-  $html.p(message)
-)).reupdate(message);
+// Callable syntax
+count(count() + 1);
+
+// `.value` syntax (recommended for readability)
+count.value++;
+```
+
+*💡 Best Practice:* Prefer `.value` for simple mutations; callable form suits functional updates.
+
+---
+
+### 1.3 `arrayObservable`
+
+* **Purpose:** Reactive array with fine-grained mutation events.
+* **Accepts:**
+
+  * Iterable (Set, Map.keys(), etc.)
+  * Array-like objects
+  * Numbers (to create empty arrays of fixed length)
+* **Usage:** Use for any array where mutation events matter.
+
+```ts
+const items = arrayObservable([1, 2, 3]);
+items.push(4);       // Notifies subscribers
+items.splice(1, 1);  // Notifies with removed items
 ```
 
 ---
 
-## Use `recreate(...)` for Structural Changes
+## **2. Computed Observables**
 
-If you're managing dynamic children or structures, `recreate(...)` can help you re-render completely based on observable values.
+### 2.1 `fn.computed`
 
-```js
-const list = observable(["Item 1", "Item 2"]);
+* **Purpose:** Create reactive derived values from observables.
+* **Behavior:** Recomputes on any dependent observable change.
 
-const view = (() => $html.ul(
-  list().map(text => $html.li(text))
-)).recreate(list);
+```ts
+const a = observable(2);
+const b = observable(3);
+const sum = (() => a() + b()).computed(a, b);
+
+console.log(sum()); // 5
+a(5);
+console.log(sum()); // 8
 ```
 
-> \[!WARNING]
-> Avoid using `recreate(...)` on elements requiring user interaction like `<input>` or `<textarea>`, as it fully recreates the node and loses state. Use `reupdate(...)` instead.
+*💡 Best Practice:* Keep computed functions pure — only read observables and return derived results.
 
 ---
 
-## Use `reupdate(...)` for Partial Updates
+### 2.2 `cstr` (Computed String Template)
 
-Use `reupdate(...)` to update the inner structure without destroying and recreating the entire node — ideal for focused inputs or stable identity.
+* **Purpose:** Build reactive strings with embedded observables.
+* **Example:**
 
-```js
-const message = observable("Hello");
+```ts
+const name = observable('Alice');
+const age = observable(30);
 
-const view = (() => $html.div(message())).reupdate(message);
+const greeting = cstr`Hello, ${name}! Age: ${age}`;
+console.log(greeting()); // "Hello, Alice! Age: 30"
+
+name('Bob'); // Updates greeting automatically
 ```
 
----
-
-## Handle Mutable Arrays with `.notify()`
-
-When mutating arrays in observables (e.g. `push`, `splice`, etc.), notify the system explicitly.
-
-```js
-const items = observable(["A", "B"]);
-
-function addItem(text) {
-  items().push(text);  // Mutation
-  items.notify();      // Required to trigger updates
-}
-
-const view = (() => $html.ul(
-  items().map(item => $html.li(item))
-)).recreate(items);
-```
+*💡 Best Practice:* Use `cstr` for auto-updating reactive strings.
 
 ---
 
-## Keep State Outside DOM
+## **3. DOM Builder Functions**
 
-Avoid attaching state directly to DOM elements. Use observables or variables and let the DOM reflect that state.
+### 3.1 `$dom(namespace)`
 
----
+* **Purpose:** Create builder functions for an XML namespace.
 
-## Avoid Over-Nesting
-
-Too many deeply nested calls can become unreadable. Use helper functions or split large views into smaller parts.
-
----
-
-## Test With Real DOM
-
-Dom-Builder builds real DOM nodes, so you can append them into test containers or document fragments for testing.
-
-```js
-const view = $html.div("Test");
-document.body.appendChild(view);
+```ts
+const custom = $dom("http://schemas.example.com/custom");
+const elem = custom.myElement({ "data-id": 1 }, "Content");
 ```
 
 ---
 
-## Browser-Focused by Design
+### 3.2 `$html`, `$svg`, `$mml`
 
-Dom-Builder is made to work directly via `<script>` in the browser. No bundlers, no frameworks — just drop in and go.
+* **Purpose:** Shortcut builders for HTML, SVG, and MathML.
+
+```ts
+const div = $html.div({ class: "box" }, "Hello");
+const circle = $svg.circle({ cx: 50, cy: 50, r: 25 });
+const math = $mml.math($mml.mi("x"), $mml.mo("+"), $mml.mi("y"));
+```
+
+---
+
+### 3.3 Mixing DOM Builders and Observables
+
+* Children can be strings, DOM nodes, observables, or arrays of those.
+* Reactive example:
+
+```ts
+const count = observable(0);
+
+document.body.appendChild(
+	$html.div("Count: ", count)
+);
+
+setInterval(() => count.value++, 1000);
+```
+
+*💡 Best Practice:* Pass observables directly to builders to enable automatic updates.
+
+---
+
+## **4. General Recommendations**
+
+* Use `observable` for single values; `arrayObservable` for arrays.
+* Use `.value` or callable forms based on readability — both trigger reactivity identically.
+* Keep computed functions pure.
+* Use DOM builders for cleaner, declarative element creation.
+* Pass observables directly to DOM builders for automatic reactive updates.
+
+---
+
+## **5. Common Anti-Patterns and Pitfalls**
+
+Avoid these for cleaner and more efficient reactive code.
+
+---
+
+### 5.1 Using `observable` for Arrays Instead of `arrayObservable`
+
+```ts
+// ❌ Bad
+const list = observable([1, 2, 3]);
+list.value.push(4); // No fine-grained mutation notification
+
+// ✅ Good
+const list = arrayObservable([1, 2, 3]);
+list.push(4); // Notifies subscribers properly
+```
+
+---
+
+### 5.2 Mutating Nested Objects Without Notification
+
+```ts
+// ❌ Bad
+const user = observable({ name: "Alice", age: 30 });
+user().age = 31; // No notification triggered
+
+// ✅ Good
+user({ ...user(), age: 31 }); // Triggers notification
+
+// Or manually notify:
+user().age = 31;
+user.notify();
+```
+
+---
+
+### 5.3 Over-Nesting Computed Observables
+
+```ts
+// ❌ Bad
+const a = observable(1);
+const b = () => a() * 2;
+const c = () => b() + 3;
+const d = c.computed(b.computed(a));
+
+// ✅ Good
+const a = observable(1);
+const c = () => a() * 2 + 3;
+const d = c.computed(a);
+```
+
+---
+
+### 5.4 Wrapping Static Values in Observables
+
+```ts
+// ❌ Bad
+const title = observable("My App Title");
+
+// ✅ Good
+const title = "My App Title";
+```
+
+---
+
+### 5.5 Excessive Use of Function Calls Over `.value`
+
+```ts
+// ❌ Bad
+count(count() + 1);
+
+// ✅ Good
+count.value++;
+```
