@@ -1,12 +1,12 @@
 # Sidebar
 
-- [Introduction](Home.md)
-- [Best Practices](Best-Practices.md)
+- [Introduction](./)
+- [Best Practices](Best-Practices)
 - API Reference
-  - [baseObservable](Base-Observable.md)
-  - [observable](Observable.md)
-  - [arrayObservable](Array-Observable.md)
-  - [fn.computed](Computed.md)
-  - [DOM Builder Functions](Globals.md)
+  - [baseObservable](Base-Observable)
+  - [observable](Observable)
+  - [arrayObservable](Array-Observable)
+  - [fn.computed](Computed)
+  - [DOM Builder Functions](Globals)
 - Examples
-  - [Reactive Counters](Reactive-Counters.md)
+  - [Reactive Counters](Reactive-Counters)
